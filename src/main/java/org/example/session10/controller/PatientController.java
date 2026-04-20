@@ -37,6 +37,13 @@ public class PatientController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/test-error")
+    public ResponseEntity<ApiResponse<Integer>> testError() {
+        int result = 10 / 0;
+        ApiResponse<Integer> response = ApiResponse.success(result);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/{patientId}/prescriptions/{prescriptionId}")
     public ResponseEntity<ApiResponse<PrescriptionDto>> getPrescriptionForPatient(@PathVariable Long patientId,
             @PathVariable Long prescriptionId) {
